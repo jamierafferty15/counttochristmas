@@ -754,3 +754,22 @@ if (shareButton) {
   shareButton.addEventListener("click", shareCountdown);
 }
 
+
+/* v48: practical milestone, based on the same local clock as the countdown. */
+function updateHubMilestone() {
+  const el = document.getElementById('hub-milestone');
+  if (!el) return;
+  const now = new Date();
+  const target = getChristmasTarget(now);
+  const days = Math.round((Date.UTC(target.getFullYear(),11,25)-Date.UTC(now.getFullYear(),now.getMonth(),now.getDate()))/86400000);
+  let text;
+  if (days === 0) text = 'Christmas Day is here! Enjoy a moment with the people and traditions that matter to you.';
+  else if (days === 1) text = 'It’s Christmas Eve. Set aside a little time for your favourite festive ritual.';
+  else if (days <= 7) text = `Just ${days} sleeps left. Make a short list of anything still to do, then leave some time to enjoy the season.`;
+  else if (days <= 14) text = `Only ${days} sleeps left. Check your gift wrapping, travel plans and Christmas Day arrangements.`;
+  else if (now.getMonth() === 11) text = `There are ${days} sleeps left. Open today’s Advent door and pick one small festive activity for this week.`;
+  else text = `There are ${days} sleeps until Christmas. The Advent calendar opens on 1 December; meanwhile, explore our guides and plan at your own pace.`;
+  if (el.textContent !== text) el.textContent = text;
+}
+updateHubMilestone();
+setInterval(updateHubMilestone, 60000);
