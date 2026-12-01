@@ -1,0 +1,43 @@
+/* A printed Christmas keepsake, not a dashboard. */
+.home-page .advent-postcard {position:relative;overflow:hidden;padding:34px 30px 24px;background:#f7eed8;color:#243f35;border:2px solid #d9b779;border-radius:12px;box-shadow:0 12px 30px #081d3380,inset 0 0 0 5px #f7eed8,inset 0 0 0 6px #b99c63;text-shadow:none;}
+.advent-postcard .advent-heading-row{display:block;text-align:center;position:relative;}
+.advent-postcard .advent-flourish{display:block;color:#99783c;letter-spacing:.2em;font-size:14px;margin-bottom:12px;}
+.advent-postcard .advent-eyebrow{color:#8f3839;font-size:.72rem;letter-spacing:.19em;font-weight:800;text-transform:uppercase;margin:0 0 8px;}
+.advent-postcard h2{font-family:Georgia,'Times New Roman',serif;font-size:clamp(2rem,5vw,3.4rem);font-weight:normal;line-height:1.04;color:#274638;margin:0;letter-spacing:-.035em;}
+.advent-postcard .advent-subtitle{color:#526252;font-family:Georgia,serif;font-style:italic;font-size:1.05rem;margin:12px 0;}
+.advent-postcard .advent-intro{color:#394a40;margin:12px 0 8px;font-size:.94rem;line-height:1.5;}
+.advent-postcard .advent-badge{display:inline-block;color:#694b21;border:1px solid #b99c63;background:#f0dfba;font-size:.73rem;margin:0;padding:6px 12px;}
+.advent-postcard .advent-grid{grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin:24px 0 16px;}
+.advent-postcard .advent-door{--door:#953b40;--ink:#f9e8bb;position:relative;isolation:isolate;min-width:0;min-height:120px;aspect-ratio:1/1.12;padding:14px 4px 11px;gap:2px;border:1px solid #9c8048;border-radius:5px;background:var(--door);color:var(--ink);box-shadow:0 3px 5px #4a33262e,inset 0 0 0 4px var(--door),inset 0 0 0 5px #c8aa72;opacity:1;overflow:hidden;}
+.advent-postcard .palette-1{--door:#315743;--ink:#f9e8bb;}.advent-postcard .palette-2{--door:#e8d6ae;--ink:#604a2b;}.advent-postcard .palette-3{--door:#284a58;--ink:#f9e8bb;}
+.advent-postcard .advent-door::after{content:"";position:absolute;inset:8px;border:1px dotted currentColor;opacity:.26;pointer-events:none;border-radius:2px;z-index:-1;}
+.advent-postcard .advent-door::before{content:"";position:absolute;right:9px;top:49%;width:4px;height:4px;border-radius:50%;background:#d6ae62;box-shadow:0 0 0 1px #725b37;}
+.advent-postcard .advent-door.is-locked{background:var(--door);color:var(--ink);opacity:1;cursor:default;}
+.advent-postcard .advent-door.is-open{background:var(--door);color:var(--ink);}
+.advent-postcard .advent-door.is-open::after{border-style:solid;opacity:.75;}
+.advent-postcard .advent-door.is-today{outline:2px solid #a27a31;outline-offset:3px;}
+.advent-postcard .advent-door:not(:disabled):hover{transform:translateY(-3px);box-shadow:0 6px 10px #4a33264d,inset 0 0 0 4px var(--door),inset 0 0 0 5px #e9cb85;}
+.advent-postcard .advent-door:focus-visible{outline:3px solid #263e58;outline-offset:3px;}
+.advent-postcard .advent-door-icon{color:var(--ink);font-size:1.22rem;line-height:1;opacity:.9;}
+.advent-postcard .advent-door-number{font-family:Georgia,serif;font-size:clamp(1.8rem,4vw,2.85rem);font-weight:normal;line-height:1.1;}
+.advent-postcard .advent-door-state{font-size:.56rem;color:var(--ink);font-weight:700;letter-spacing:.10em;line-height:1.3;}
+.advent-postcard .advent-door.is-locked .advent-door-state{opacity:.78;}
+.advent-postcard .advent-signoff{text-align:center;color:#856637;font-family:Georgia,serif;font-style:italic;font-size:.91rem;margin:20px 0 3px;}
+.advent-postcard dialog.advent-reveal{position:fixed;inset:0;margin:auto;max-height:calc(100% - 24px);max-width:calc(100% - 24px);width:480px;overflow:auto;padding:0;border:2px solid #bd9959;border-radius:12px;color:#243f35;background:#f7eed8;box-shadow:0 20px 90px #0008;}
+.advent-postcard dialog:not([open]){display:none;}.advent-postcard dialog::backdrop{background:#081a29bb;backdrop-filter:blur(4px);}
+.advent-reveal[open]{animation:advent-unfold .35s ease-out;}
+@keyframes advent-unfold{from{opacity:0;transform:perspective(800px) rotateY(-13deg) scale(.96);}to{opacity:1;transform:none;}}
+.advent-reveal-inner{position:relative;padding:24px;text-align:center;}
+.advent-postcard .advent-close{position:absolute;top:7px;right:8px;width:44px;height:44px;border:0;background:transparent;color:#5c4831;font-size:30px;cursor:pointer;}
+.advent-postcard .advent-reveal-kicker{color:#933d3e;font-size:.73rem;letter-spacing:.12em;margin:0 30px 15px;line-height:1.5;}
+.advent-postcard .advent-art{display:block;width:100%;height:auto;max-height:240px;object-fit:contain;border-radius:4px;margin:0 auto 16px;}
+.advent-postcard .advent-reveal h3{font-family:Georgia,serif;font-weight:normal;font-size:clamp(1.6rem,5vw,2rem);color:#274638;line-height:1.12;margin:12px 0;}
+.advent-postcard #advent-reveal-text,.advent-postcard #advent-challenge-text{font-size:.98rem;line-height:1.6;color:#37493e;margin:0;}
+.advent-challenge{border-top:1px solid #c5aa78;border-bottom:1px solid #c5aa78;margin:18px 0;padding:14px 4px;}
+.advent-challenge strong{display:block;color:#933d3e;font-family:Georgia,serif;font-size:1.1rem;margin-bottom:6px;}
+.advent-return{padding:12px 20px;min-height:44px;background:#315743;color:#fff9e9;border:1px solid #244333;border-radius:6px;font:inherit;font-weight:700;cursor:pointer;}
+.advent-return:focus-visible,.advent-close:focus-visible{outline:3px solid #a27a31;outline-offset:2px;}
+.advent-sparks{position:absolute;top:37%;left:50%;pointer-events:none;}.advent-sparks span{position:absolute;color:#ffe398;font-size:22px;animation:advent-spark .85s ease-out both;text-shadow:0 0 8px #8c651f;}
+@keyframes advent-spark{0%{opacity:1;transform:translate(0,0) scale(.3);}65%{opacity:1;}100%{opacity:0;transform:translate(var(--x),var(--y)) scale(1.2);}}
+@media(max-width:700px){.home-page .advent-postcard{padding:26px 14px 20px;}.advent-postcard .advent-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;}.advent-postcard .advent-door{min-height:86px;padding:9px 2px 7px;}.advent-postcard .advent-door-icon{font-size:.95rem;}.advent-postcard .advent-door-number{font-size:1.8rem;}.advent-postcard .advent-door-state{font-size:.49rem;letter-spacing:.04em;}.advent-reveal-inner{padding:23px 16px 18px;}}
+@media(prefers-reduced-motion:reduce){.advent-postcard .advent-door,.advent-reveal[open],.advent-sparks span{animation:none;transition:none;}}

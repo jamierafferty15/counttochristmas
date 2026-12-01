@@ -502,152 +502,218 @@ if (sleepsHeroEl) {
 
 
 
-/* Progressive Advent Calendar */
+/* v49 Advent calendar */
 const adventItems = [
-  { type: "Festive fact", title: "A Victorian Christmas first", text: "The first commercial Christmas card was commissioned in London in 1843. A simple idea became a tradition that now travels in billions of envelopes and messages." },
-  { type: "Tiny activity", title: "Make the room feel festive", text: "Turn off the main lights for ten minutes and switch on only your Christmas lights or a lamp. Instant December atmosphere." },
-  { type: "Christmas joke", title: "A suitably terrible joke", text: "What do snowmen eat for breakfast? Frosted flakes." },
-  { type: "Trivia", title: "Which song came first?", text: "Jingle Bells was published in 1857 — and it was not originally written specifically as a Christmas song." },
-  { type: "Festive suggestion", title: "Choose tonight’s Christmas song", text: "Pick one festive song you have not heard yet this year and give it a proper listen rather than leaving it in the background." },
-  { type: "Tradition", title: "Saint Nicholas Day", text: "6 December is Saint Nicholas Day in several European countries, with traditions that often include small gifts or sweets for children." },
-  { type: "Tiny activity", title: "Send one unexpected message", text: "Message someone you have not spoken to for a while and wish them a good December. No group chat required." },
-  { type: "Festive fact", title: "Why evergreen?", text: "Evergreen plants became powerful winter symbols because they stay green when much of the natural world looks bare." },
-  { type: "Christmas joke", title: "Today’s groaner", text: "Why was the Christmas tree bad at knitting? It kept dropping its needles." },
-  { type: "Trivia", title: "A silver surprise", text: "Early tinsel was made from real silver. It looked beautiful, but it tarnished — and it was far less practical than today’s version." },
-  { type: "Tiny activity", title: "Five-minute festive reset", text: "Put away five things, straighten one room, then reward yourself with a hot drink. Consider it pre-Christmas damage control." },
-  { type: "Festive fact", title: "Twelve days really do begin at Christmas", text: "Traditionally, the Twelve Days of Christmas begin on Christmas Day rather than ending on it." },
-  { type: "Tradition", title: "Saint Lucia’s Day", text: "In Sweden, 13 December is Saint Lucia’s Day, marked by candlelight, singing and processions during one of the darkest parts of winter." },
-  { type: "Festive suggestion", title: "Pick a Christmas film", text: "Choose one Christmas film for this week and actually schedule it. A plan is much more likely to happen than 'we should watch that sometime'." },
-  { type: "Christmas joke", title: "Another cracker-worthy joke", text: "What do you call an elf wearing earmuffs? Anything you like — they can’t hear you." },
-  { type: "Festive fact", title: "The Trafalgar Square tree", text: "Oslo has traditionally sent London a Christmas tree as a yearly gift of thanks for British support during the Second World War." },
-  { type: "Tiny activity", title: "Make a mini festive playlist", text: "Choose exactly five Christmas songs: one classic, one modern, one guilty pleasure, one calm track and one wildcard." },
-  { type: "Trivia", title: "A Christmas ballet", text: "The Nutcracker premiered in Saint Petersburg in 1892. It became far more closely associated with Christmas in later decades." },
-  { type: "Festive suggestion", title: "Do one useful future-you favour", text: "Wrap one present, write one card, check one delivery or make one list. Just one." },
-  { type: "Festive fact", title: "The robin connection", text: "Robins became especially associated with British Christmas cards in the Victorian era; red-coated postal workers were nicknamed 'robins' too." },
-  { type: "Christmas joke", title: "Almost Christmas", text: "What is Santa’s favourite type of music? Wrap." },
-  { type: "Tiny activity", title: "A two-minute gratitude list", text: "Write down three things that made this year better. They do not have to be profound." },
-  { type: "Festive suggestion", title: "Christmas Eve Eve", text: "Pick one thing you can finish today so Christmas Eve feels calmer tomorrow." },
-  { type: "Christmas Eve", title: "The final door", text: "You made it to Christmas Eve. Put the lists down for a moment, enjoy the lights, and notice the anticipation — this is the bit the whole countdown was for. 🎄" }
+  {
+    "title": "A little Christmas kindness",
+    "type": "Story",
+    "text": "A Christmas card can be a tiny bridge between two people. Imagine the delight of finding a handwritten note among the ordinary post: someone stopped for a moment and thought of you.",
+    "prompt": "Send a thoughtful Christmas message to someone you haven’t spoken to recently."
+  },
+  {
+    "title": "A window full of wonder",
+    "type": "Moment",
+    "text": "A little warm light against a dark winter evening can change the feeling of an entire room. The simplest decorations are often the ones we remember.",
+    "prompt": "Switch on your festive lights, put your phone away and enjoy a quiet hot drink."
+  },
+  {
+    "title": "The snowman’s secret",
+    "type": "Riddle",
+    "text": "What has a carrot for a nose, never feels the cold, and disappears when spring arrives? A snowman, of course!",
+    "prompt": "Draw a snowman with the most ridiculous hat you can imagine."
+  },
+  {
+    "title": "A sleigh full of music",
+    "type": "Tradition",
+    "text": "Jingle Bells tells a story about riding in a one-horse sleigh. Its lively rhythm makes it a perfect soundtrack for the excitement of December.",
+    "prompt": "Choose a festive song and sing the chorus together."
+  },
+  {
+    "title": "A star for the tree",
+    "type": "Make",
+    "text": "A handmade decoration need not be perfect. A folded paper star can become a treasured ornament simply because someone made it.",
+    "prompt": "Fold or cut a paper star and hang it somewhere you will see it tomorrow."
+  },
+  {
+    "title": "A small secret gift",
+    "type": "Kindness",
+    "text": "In parts of Europe, Saint Nicholas Day on 6 December is associated with little gifts and treats. The best surprise is often the smallest one.",
+    "prompt": "Leave a little surprise or a kind note for someone at home."
+  },
+  {
+    "title": "The woodland post",
+    "type": "Story",
+    "text": "Picture a robin perched beside a snowy path, its red breast bright against the winter branches. It looks like a tiny Christmas messenger.",
+    "prompt": "Look out for a winter bird today, or sketch one from memory."
+  },
+  {
+    "title": "The evergreen promise",
+    "type": "Tradition",
+    "text": "Evergreen branches keep their colour through winter. Bringing greenery indoors is a lovely reminder that the darkest season is not the end of the story.",
+    "prompt": "Find something green on a winter walk and enjoy the colour."
+  },
+  {
+    "title": "A cracker-worthy joke",
+    "type": "Joke",
+    "text": "Why was the Christmas tree bad at knitting? It kept dropping its needles!",
+    "prompt": "Invent your own festive joke and see if you can make someone laugh."
+  },
+  {
+    "title": "The silver sparkle",
+    "type": "Wonder",
+    "text": "Early tinsel was made using real silver. It must have looked extraordinary catching the glow of candlelight, even if it was rather impractical.",
+    "prompt": "Choose your favourite decoration and tell someone why you like it."
+  },
+  {
+    "title": "A cup of winter warmth",
+    "type": "Moment",
+    "text": "The sound of a kettle, a warm mug between your hands and a favourite chair can make an ordinary evening feel like a holiday.",
+    "prompt": "Make a hot chocolate or your favourite warm drink, with an optional festive topping."
+  },
+  {
+    "title": "Twelve days of joy",
+    "type": "Tradition",
+    "text": "The traditional Twelve Days of Christmas begin on Christmas Day. There is no need for all the festivities to finish as soon as the presents are opened.",
+    "prompt": "Think of something lovely to do in the days after Christmas."
+  },
+  {
+    "title": "A crown of light",
+    "type": "Tradition",
+    "text": "Saint Lucia’s Day in Sweden is celebrated on 13 December with songs and light. It is a beautiful reminder of the comfort of brightness in winter.",
+    "prompt": "Enjoy the glow of a battery candle or a string of lights this evening."
+  },
+  {
+    "title": "A night at the movies",
+    "type": "Moment",
+    "text": "Some Christmas films become part of a family’s traditions. We know the ending, but watching together is what makes them special.",
+    "prompt": "Pick a favourite festive film and arrange a cosy film night."
+  },
+  {
+    "title": "The elf’s earmuffs",
+    "type": "Joke",
+    "text": "What do you call an elf wearing earmuffs? Anything you like — they can’t hear you!",
+    "prompt": "Make a silly festive hat out of paper, or wear your favourite winter hat."
+  },
+  {
+    "title": "A tree from a friend",
+    "type": "Tradition",
+    "text": "The Christmas tree in Trafalgar Square is traditionally a gift from Oslo, a lasting gesture of friendship and gratitude for British support during the Second World War.",
+    "prompt": "Thank someone who has helped you this year."
+  },
+  {
+    "title": "Five festive favourites",
+    "type": "Music",
+    "text": "A playlist is a little time capsule. The songs we hear together can bring us back to a particular winter, room or memory.",
+    "prompt": "Choose five songs for a Christmas playlist: a classic, a calm one, a silly one and two favourites."
+  },
+  {
+    "title": "The toy soldier",
+    "type": "Story",
+    "text": "In The Nutcracker, an ordinary toy becomes the centre of a magical adventure. Imagine what your own favourite childhood toy might do after midnight.",
+    "prompt": "Invent a tiny Christmas adventure starring a toy or decoration."
+  },
+  {
+    "title": "A parcel with a bow",
+    "type": "Make",
+    "text": "A present wrapped with care can be a delight before it is even opened. A little note or ribbon can be as memorable as the gift.",
+    "prompt": "Wrap a gift, or create a homemade gift tag from spare paper."
+  },
+  {
+    "title": "The gingerbread house",
+    "type": "Make",
+    "text": "A gingerbread house can be a whole little winter world: icing for snow, sweets for windows and a crooked roof that makes it yours.",
+    "prompt": "Design a gingerbread house on paper, or decorate a biscuit."
+  },
+  {
+    "title": "Santa’s favourite music",
+    "type": "Joke",
+    "text": "What is Santa’s favourite type of music? Wrap!",
+    "prompt": "Put on a festive song while you finish a small Christmas task."
+  },
+  {
+    "title": "Three bright moments",
+    "type": "Reflection",
+    "text": "December can be busy, but the little good moments count. A laugh, a walk or a shared meal can be worth remembering.",
+    "prompt": "Write down three small things that made this year brighter."
+  },
+  {
+    "title": "The quiet winter village",
+    "type": "Moment",
+    "text": "Imagine the village settling for the night, warm windows glowing under a sky full of stars. Christmas does not have to be busy every minute.",
+    "prompt": "Make tomorrow a little calmer by finishing one small task today."
+  },
+  {
+    "title": "The night before Christmas",
+    "type": "Christmas Eve",
+    "text": "All the little doors have led here. The lights are shining, the anticipation is almost over, and tomorrow is Christmas Day. Enjoy this small moment before the celebrations begin.",
+    "prompt": "Share a Christmas Eve wish with someone you love. Merry Christmas!"
+  }
 ];
-
-function getAdventUnlockCount(now) {
-  const month = now.getMonth();
-  const day = now.getDate();
-
-  if (month < 11) return 0;
-  if (month > 11) return 0;
-  if (day >= 24) return 24;
-  return Math.max(0, day);
-}
-
+const adventDialog = document.getElementById("advent-reveal");
+let adventDateKey = "";
+let adventLastDoor = null;
+let adventMemory = {};
+function getAdventUnlockCount(now) { return now.getMonth() === 11 ? Math.min(24, now.getDate()) : 0; }
 function getOpenedAdventDays(year) {
-  try {
-    const raw = localStorage.getItem(`counttochristmas-advent-${year}`);
-    return raw ? JSON.parse(raw) : [];
-  } catch (error) {
-    return [];
+  try { const days=JSON.parse(localStorage.getItem(`counttochristmas-advent-${year}`)||"[]"); return Array.isArray(days) ? days.filter(d=>Number.isInteger(d)&&d>=1&&d<=24) : []; }
+  catch { return adventMemory[year] || []; }
+}
+function saveOpenedAdventDays(year,days) { adventMemory[year]=days; try {localStorage.setItem(`counttochristmas-advent-${year}`,JSON.stringify(days));} catch {} }
+function revealAdventDay(day,button,year) {
+  const now=new Date();
+  if(now.getFullYear()!==year || day>getAdventUnlockCount(now)) {renderAdventCalendar(true);return;}
+  const item=adventItems[day-1]; if(!item||!adventDialog)return;
+  adventLastDoor=button;
+  adventRevealKickerEl.textContent=`${day} December · ${item.type}`;
+  adventRevealTitleEl.textContent=item.title;
+  adventRevealTextEl.textContent=item.text;
+  document.getElementById("advent-challenge-text").textContent=item.prompt;
+  document.getElementById("advent-art").src=`advent-art/day-${String(day).padStart(2,"0")}.svg`;
+  const opened=getOpenedAdventDays(year); const fresh=!opened.includes(day);
+  if(fresh){opened.push(day);saveOpenedAdventDays(year,opened);}
+  button.classList.add("is-open");
+  button.querySelector(".advent-door-state").textContent="Revisit";
+  button.setAttribute("aria-label",`Revisit ${day} December`);
+  adventDialog.showModal();
+  if(fresh && !window.matchMedia("(prefers-reduced-motion: reduce)").matches){
+    const spark=document.createElement("div");spark.className="advent-sparks";spark.setAttribute("aria-hidden","true");
+    for(let i=0;i<12;i++){const s=document.createElement("span");s.textContent="✦";s.style.setProperty("--x",`${Math.cos(i*Math.PI/6)*125}px`);s.style.setProperty("--y",`${Math.sin(i*Math.PI/6)*95}px`);spark.append(s);}
+    adventDialog.append(spark);setTimeout(()=>spark.remove(),1000);
   }
 }
-
-function saveOpenedAdventDays(year, days) {
-  try {
-    localStorage.setItem(`counttochristmas-advent-${year}`, JSON.stringify(days));
-  } catch (error) {}
-}
-
-function revealAdventDay(day, button, year) {
-  const item = adventItems[day - 1];
-  if (!item || !adventRevealEl) return;
-
-  adventRevealKickerEl.textContent = `Door ${day} · ${item.type}`;
-  adventRevealTitleEl.textContent = item.title;
-  adventRevealTextEl.textContent = item.text;
-  adventRevealEl.hidden = false;
-
-  document.querySelectorAll(".advent-door.is-selected").forEach((door) => {
-    door.classList.remove("is-selected");
-    door.setAttribute("aria-expanded", "false");
-  });
-
-  button.classList.add("is-open", "is-selected");
-  button.setAttribute("aria-expanded", "true");
-
-  const opened = getOpenedAdventDays(year);
-  if (!opened.includes(day)) {
-    opened.push(day);
-    saveOpenedAdventDays(year, opened);
-  }
-
-  const marker = button.querySelector(".advent-door-state");
-  if (marker) marker.textContent = "Opened";
-
-  adventRevealEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
-}
-
-function renderAdventCalendar() {
-  if (!adventGridEl) return;
-
-  const now = new Date();
-  const year = now.getFullYear();
-  const unlockCount = getAdventUnlockCount(now);
-  const opened = getOpenedAdventDays(year);
-
-  if (now.getMonth() < 11) {
-    adventStatusEl.textContent = "The first door unlocks on 1 December. Come back each day for a new festive surprise.";
-    adventBadgeEl.textContent = "Unlocks 1 Dec";
-  } else if (unlockCount >= 24) {
-    adventStatusEl.textContent = "All 24 doors are unlocked — open any one you missed.";
-    adventBadgeEl.textContent = "All doors open";
-  } else {
-    adventStatusEl.textContent = `Doors 1–${unlockCount} are unlocked. Today’s door is ready whenever you are.`;
-    adventBadgeEl.textContent = `Day ${unlockCount} of 24`;
-  }
-
-  adventGridEl.innerHTML = "";
-
-  for (let day = 1; day <= 24; day += 1) {
-    const isUnlocked = day <= unlockCount;
-    const wasOpened = opened.includes(day);
-
-    const button = document.createElement("button");
-    button.type = "button";
-    button.className = "advent-door";
-    button.dataset.day = String(day);
-    button.setAttribute("aria-expanded", "false");
-
-    if (!isUnlocked) {
-      button.disabled = true;
-      button.classList.add("is-locked");
-      button.setAttribute("aria-label", `Advent door ${day}, locked`);
-    } else {
-      button.setAttribute("aria-label", `Open Advent door ${day}`);
-      if (wasOpened) button.classList.add("is-open");
-    }
-
-    const number = document.createElement("span");
-    number.className = "advent-door-number";
-    number.textContent = String(day);
-
-    const icon = document.createElement("span");
-    icon.className = "advent-door-icon";
-    icon.setAttribute("aria-hidden", "true");
-    icon.textContent = isUnlocked ? (wasOpened ? "✨" : "🎁") : "🔒";
-
-    const state = document.createElement("span");
-    state.className = "advent-door-state";
-    state.textContent = !isUnlocked ? "Locked" : (wasOpened ? "Opened" : "Open me");
-
-    button.append(number, icon, state);
-
-    if (isUnlocked) {
-      button.addEventListener("click", () => revealAdventDay(day, button, year));
-    }
-
-    adventGridEl.appendChild(button);
+function renderAdventCalendar(force=false) {
+  if(!adventGridEl)return;
+  const now=new Date(), year=now.getFullYear(), n=getAdventUnlockCount(now), key=`${year}-${now.getMonth()}-${now.getDate()}`;
+  if(!force && key===adventDateKey)return;
+  if(adventDialog?.open)return;
+  adventDateKey=key;
+  const opened=getOpenedAdventDays(year);
+  adventStatusEl.textContent=n===0?"The magic begins on 1 December. Return each day for a surprise.":n===1?"Your first surprise is ready. Open door 1!":n===24?"All 24 surprises are ready to explore.":`Open today’s door, or revisit any of the first ${n} surprises.`;
+  adventBadgeEl.textContent=n===0?"Opens 1 December":`${opened.filter(d=>d<=n).length} of 24 opened`;
+  adventGridEl.replaceChildren();
+  const symbols=["✦","❋","❄","✧","✷","❅"];
+  for(let day=1;day<=24;day++){
+    const unlocked=day<=n, seen=opened.includes(day)&&unlocked;
+    const button=document.createElement("button");button.type="button";button.className=`advent-door palette-${(day+Math.floor((day-1)/6))%4}`;button.dataset.day=day;
+    if(!unlocked){button.disabled=true;button.classList.add("is-locked");}
+    else {button.setAttribute("aria-haspopup","dialog");button.addEventListener("click",()=>{revealAdventDay(day,button,year);adventBadgeEl.textContent=`${getOpenedAdventDays(year).filter(d=>d<=n).length} of 24 opened`;});}
+    if(seen)button.classList.add("is-open");if(unlocked&&day===n&&n<24)button.classList.add("is-today");
+    button.setAttribute("aria-label",unlocked?`${seen?"Revisit":"Open"} ${day} December`:`${day} December, not yet available`);
+    const ornament=document.createElement("span");ornament.className="advent-door-icon";ornament.setAttribute("aria-hidden","true");ornament.textContent=symbols[(day-1)%6];
+    const number=document.createElement("span");number.className="advent-door-number";number.textContent=day;
+    const state=document.createElement("span");state.className="advent-door-state";state.textContent=seen?"Revisit":!unlocked?"December":day===n?"Open today":"Open door";
+    button.append(ornament,number,state);adventGridEl.append(button);
   }
 }
-
+if(adventDialog){
+  document.getElementById("advent-close").addEventListener("click",()=>adventDialog.close());
+  document.getElementById("advent-return").addEventListener("click",()=>adventDialog.close());
+  adventDialog.addEventListener("click",e=>{if(e.target===adventDialog)adventDialog.close();});
+  adventDialog.addEventListener("close",()=>{adventLastDoor?.focus({preventScroll:true});renderAdventCalendar();});
+}
 renderAdventCalendar();
+setInterval(renderAdventCalendar,15000);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)renderAdventCalendar();});
 
 /* Share the countdown exactly as it appears when the button is pressed */
 function getCurrentCountdownShareText() {

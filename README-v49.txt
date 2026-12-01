@@ -1,0 +1,1 @@
+v49: Redesigned Advent calendar with 24 original vector illustrations, festive daily surprises, accessible modal reveals, date-based unlocking and saved opened doors. New advent.css and advent-art folder. Existing v48 site preserved. Copy all files and folders into the project root, then git add ., git commit and git push.

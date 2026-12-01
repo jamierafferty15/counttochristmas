@@ -40,10 +40,11 @@
   <link rel="icon" href="favicon-32x32.png" sizes="32x32" type="image/png" />
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
   <link rel="manifest" href="site.webmanifest" />
-  <link rel="stylesheet" href="style.css?v=48" />
+  <link rel="stylesheet" href="style.css?v=49" />
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7759235938318828"
      crossorigin="anonymous"></script>
   <link rel="stylesheet" href="content.css?v=48" />
+  <link rel="stylesheet" href="advent.css?v=49" />
 </head>
 <body class="home-page">
 <nav class="site-nav hub-nav" aria-label="Main navigation">
@@ -184,23 +185,28 @@
       </div>
 
       </section>
-      <section class="advent-section" aria-labelledby="advent-title">
-        <div class="advent-heading-row">
-          <div>
-            <p class="eyebrow advent-eyebrow">A little reason to come back tomorrow</p>
-            <h2 id="advent-title">Your Christmas Advent Calendar</h2>
-          </div>
+      <section class="advent-section advent-postcard" aria-labelledby="advent-title">
+        <header class="advent-heading-row">
+          <span class="advent-flourish" aria-hidden="true">✦ ─── ✦ ─── ✦</span>
+          <p class="advent-eyebrow">A little Christmas magic, every day</p>
+          <h2 id="advent-title">The Advent Calendar</h2>
+          <p class="advent-subtitle">Twenty-four little surprises on the way to Christmas.</p>
+          <p class="advent-intro" id="advent-status">The first door unlocks on 1 December.</p>
           <span class="advent-badge" id="advent-badge">24 doors</span>
-        </div>
-        <p class="advent-intro" id="advent-status">
-          The first door unlocks on 1 December.
-        </p>
+        </header>
         <div class="advent-grid" id="advent-grid" aria-label="24-day Christmas advent calendar"></div>
-        <div class="advent-reveal" id="advent-reveal" hidden aria-live="polite">
-          <p class="advent-reveal-kicker" id="advent-reveal-kicker"></p>
-          <h3 id="advent-reveal-title"></h3>
-          <p id="advent-reveal-text"></p>
-        </div>
+        <p class="advent-signoff">✦ &nbsp; A little joy behind every door &nbsp; ✦</p>
+        <dialog class="advent-reveal" id="advent-reveal" aria-labelledby="advent-reveal-title">
+          <div class="advent-reveal-inner">
+            <button class="advent-close" id="advent-close" type="button" aria-label="Close Advent surprise">×</button>
+            <p class="advent-reveal-kicker" id="advent-reveal-kicker"></p>
+            <img class="advent-art" id="advent-art" alt="" width="320" height="210" />
+            <h3 id="advent-reveal-title"></h3>
+            <p id="advent-reveal-text"></p>
+            <div class="advent-challenge"><strong>✦ A little festive moment</strong><p id="advent-challenge-text"></p></div>
+            <button class="advent-return" id="advent-return" type="button">Back to the calendar</button>
+          </div>
+        </dialog>
       </section>
 
       <section class="christmas-fact" aria-labelledby="fact-title">
@@ -257,6 +263,6 @@
   <!-- Cloudflare Web Analytics -->
   <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "ae47901be24840b9a30b381e82ab1de9"}'></script>
   <!-- End Cloudflare Web Analytics -->
-  <script src="script.js?v=48"></script>
+  <script src="script.js?v=49"></script>
 </body>
 </html>
