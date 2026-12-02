@@ -2,10 +2,10 @@
   "name": "Count to Christmas",
   "short_name": "Christmas",
   "description": "A cosy Christmas countdown with festive music, snow, facts and sharing.",
-  "start_url": "./",
+  "start_url": "index.html",
   "display": "standalone",
-  "background_color": "#14345c",
-  "theme_color": "#274f7e",
+  "background_color": "#F2E9D9",
+  "theme_color": "#233C35",
   "icons": [
     {
       "src": "android-chrome-192x192.png",

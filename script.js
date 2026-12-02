@@ -217,7 +217,7 @@ function showFactOfTheDay() {
 showFactOfTheDay();
 
 /* Snow toggle */
-let snowEnabled = true;
+let snowEnabled = false;
 
 snowToggle.addEventListener("click", () => {
   snowEnabled = !snowEnabled;
@@ -672,14 +672,11 @@ function revealAdventDay(day,button,year) {
   const opened=getOpenedAdventDays(year); const fresh=!opened.includes(day);
   if(fresh){opened.push(day);saveOpenedAdventDays(year,opened);}
   button.classList.add("is-open");
-  button.querySelector(".advent-door-state").textContent="Revisit";
-  button.setAttribute("aria-label",`Revisit ${day} December`);
+  button.querySelector(".advent-door-icon").textContent = "✓";
+  button.querySelector(".advent-door-state").textContent = "Revisit";
+  button.setAttribute("aria-label", `Revisit ${day} December`);
   adventDialog.showModal();
-  if(fresh && !window.matchMedia("(prefers-reduced-motion: reduce)").matches){
-    const spark=document.createElement("div");spark.className="advent-sparks";spark.setAttribute("aria-hidden","true");
-    for(let i=0;i<12;i++){const s=document.createElement("span");s.textContent="✦";s.style.setProperty("--x",`${Math.cos(i*Math.PI/6)*125}px`);s.style.setProperty("--y",`${Math.sin(i*Math.PI/6)*95}px`);spark.append(s);}
-    adventDialog.append(spark);setTimeout(()=>spark.remove(),1000);
-  }
+
 }
 function renderAdventCalendar(force=false) {
   if(!adventGridEl)return;
@@ -691,15 +688,15 @@ function renderAdventCalendar(force=false) {
   adventStatusEl.textContent=n===0?"The magic begins on 1 December. Return each day for a surprise.":n===1?"Your first surprise is ready. Open door 1!":n===24?"All 24 surprises are ready to explore.":`Open today’s door, or revisit any of the first ${n} surprises.`;
   adventBadgeEl.textContent=n===0?"Opens 1 December":`${opened.filter(d=>d<=n).length} of 24 opened`;
   adventGridEl.replaceChildren();
-  const symbols=["✦","❋","❄","✧","✷","❅"];
+  const tones = [0,1,2,3,4,1,5,3,1,4,0,5,3,2,1,0,5,3,2,1,4,1,3,0];
   for(let day=1;day<=24;day++){
     const unlocked=day<=n, seen=opened.includes(day)&&unlocked;
-    const button=document.createElement("button");button.type="button";button.className=`advent-door palette-${(day+Math.floor((day-1)/6))%4}`;button.dataset.day=day;
+    const button=document.createElement("button");button.type="button";button.className=`advent-door palette-${tones[day-1]}`;button.dataset.day=day;
     if(!unlocked){button.disabled=true;button.classList.add("is-locked");}
     else {button.setAttribute("aria-haspopup","dialog");button.addEventListener("click",()=>{revealAdventDay(day,button,year);adventBadgeEl.textContent=`${getOpenedAdventDays(year).filter(d=>d<=n).length} of 24 opened`;});}
     if(seen)button.classList.add("is-open");if(unlocked&&day===n&&n<24)button.classList.add("is-today");
     button.setAttribute("aria-label",unlocked?`${seen?"Revisit":"Open"} ${day} December`:`${day} December, not yet available`);
-    const ornament=document.createElement("span");ornament.className="advent-door-icon";ornament.setAttribute("aria-hidden","true");ornament.textContent=symbols[(day-1)%6];
+    const ornament=document.createElement("span");ornament.className="advent-door-icon";ornament.setAttribute("aria-hidden","true");ornament.textContent=seen ? "✓" : unlocked ? "✦" : "";
     const number=document.createElement("span");number.className="advent-door-number";number.textContent=day;
     const state=document.createElement("span");state.className="advent-door-state";state.textContent=seen?"Revisit":!unlocked?"December":day===n?"Open today":"Open door";
     button.append(ornament,number,state);adventGridEl.append(button);
